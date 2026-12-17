@@ -226,6 +226,13 @@
   .gallery-grid.one img{object-fit:contain;background:#fff;height:340px;}
   .gallery-grid.two{grid-template-columns:1fr 1fr;}
   .gallery-grid.two img{height:220px;}
+  .gallery-grid video{
+    display:block;
+    width:100%;
+    height:auto;
+    background:#000;
+    border-bottom:1px solid var(--line);
+  }
   .gallery-grid figure a{display:block;}
   .gallery-grid figure a:hover img{opacity:.88;}
 
@@ -281,20 +288,31 @@
           wrong and sure of it." That's the case that kills people.
         </div>
         <p>
-          The system fuses three channels: <strong>semantic segmentation</strong> (SegFormer-B2,
-          fine-tuned on UAVid) to classify terrain, <strong>epistemic uncertainty</strong> via
-          MC Dropout to flag where the model is guessing, and <strong>temporal/label
-          disagreement</strong> across frames to catch spots the model flip-flops on. A
-          candidate zone only qualifies as "safe" when all three agree: confident,
-          consistent classification with low model uncertainty.
+          For every patch of ground in view, the system asks three questions.
+          <strong>What is down there?</strong> A SegFormer-B2 model fine-tuned on UAVid tells
+          grass from roads, roofs, trees, cars and people.
+          <strong>Is the model unsure?</strong> It asks the same question 20 times with parts of
+          the network randomly switched off (MC Dropout). If the answers disagree, the model is
+          guessing. <strong>Did its answer change?</strong> It remembers its last 10 looks, and a
+          patch that flips between labels gets flagged. The three answers blend into one danger
+          score from 0 to 1. It only lands on a patch that is big enough and scores below 0.5. If
+          nothing qualifies, it refuses to land.
         </p>
         <p>
-          Tested on UAVid and Aeroscapes, the uncertainty-aware pipeline produced
-          <strong>zero false safe-zone selections</strong>, against a baseline that
-          confidently selected unsafe terrain when segmentation alone was wrong. I'm now
-          extending it into closed-loop simulation with PX4 SITL and Gazebo. It's early and
-          not flying autonomously yet. The goal is to close the loop from perception to
-          actual descent commands.
+          The video below runs the pipeline live, in a closed loop. A virtual camera flies over a
+          real 4K drone photo from UAVid and comes down. Every frame the system looks again and
+          picks again. It finds a garden lawn, changes its mind once as it gets lower and sees
+          more detail, then lands on the lawn.
+        </p>
+        <p>
+          Before building the demo I audited the code and found two bugs. The evaluation scripts
+          were loading the model with a randomly initialised final layer, and the validation clips
+          mixed seven different flights together. With both fixed, the honest result is less
+          flattering than my first numbers. On UAVid, the full system picked unsafe ground in
+          <strong>3 of 7 test flights</strong>, the same as segmentation alone. The second video
+          shows why. A road the model is confident about scores below the 0.5 limit, so over a city
+          street the drone chooses pavement next to a parked van. Next, I'll make hard surfaces
+          truly off-limits and re-test, then move the loop into PX4 SITL and Gazebo.
         </p>
         <div class="tag-row">
           <span class="tag">SegFormer-B2</span>
@@ -317,10 +335,30 @@
           <dt>Datasets</dt>
           <dd>UAVid, Aeroscapes</dd>
           <dt>Status</dt>
-          <dd>Core pipeline validated; PX4/Gazebo closed-loop extension in progress</dd>
+          <dd>Live closed-loop demo working; tightening risk rules next, then PX4/Gazebo</dd>
         </dl>
-        <div class="result">0 false safe-zone selections<br>It never picked unsafe ground to land on</div>
+        <div class="result">Live closed-loop demo on real 4K drone imagery<br>Re-picks its landing spot every frame</div>
       </aside>
+    </div>
+
+    <div class="gallery">
+      <span class="eyebrow">Live demo</span>
+      <div class="gallery-grid one">
+        <figure>
+          <video src="video/uav-landing-demo.mp4" poster="img/uav-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Drone camera view choosing and landing on a garden lawn"></video>
+          <figcaption>Left: the camera view, painted green (safe) to red (dangerous). The green circle is the chosen spot. Right: a map of the flight, then the three questions: what is down there, is the model unsure, and did its answer change. It looks 10 times before it may choose, heads for a lawn, switches target once on the way down, and lands</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <span class="eyebrow">Where it still goes wrong</span>
+      <div class="gallery-grid one">
+        <figure>
+          <video src="video/uav-landing-urban.mp4" poster="img/uav-urban-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Drone camera view choosing pavement next to a parked van"></video>
+          <figcaption>Over a city street it first heads for a strip of grass. Lower down that strip fails the test, and its next choice is pavement next to a parked van. A road the model is sure about still scores below the limit, so the risk rules need tightening, not more uncertainty</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
