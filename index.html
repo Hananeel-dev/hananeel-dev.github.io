@@ -370,77 +370,66 @@
     <div class="project">
       <div class="story">
         <p>
-          The first gimbal I designed had its linkage tabs hanging under the fan. Then I worked out
-          where the exhaust goes at full tilt. The plume ran straight through the tabs and servos,
-          right when the controller would be working hardest. I flipped the tabs up and moved both
-          servos above the rings, beside the intake.
+          The first time I pushed the gimbal to its limit, a ring tab snapped. I had estimated the travel
+          instead of measuring it, and the servo drove the tab straight into the mount.
         </p>
         <p>
-          This is the engine module for a self-landing vehicle I'm building on a
-          <strong>&#8377;20,000 budget</strong>: a two-axis gimbal designed to swing a full 70&nbsp;mm
-          electric ducted fan <strong>&plusmn;10&deg;</strong> on both axes. Nested rings carry the fan,
-          driven by two MG996R servos through bent steel-wire pushrods at roughly <strong>3:1</strong>,
-          so servo slop shrinks by the same factor at the fan.
-        </p>
-        <p>
-          A two-axis gimbal can't control roll, and a single fan spins the vehicle with its own
-          reaction torque. So two <strong>NACA 0012 vanes</strong> sit in the jet, each driven directly by
-          its own MG90S and deflected in opposite directions. My first vane was a flat plate across the
-          whole duct. I trimmed the span to where the jet actually is, since the inner section sat in dead
-          air behind the motor hub and the outer section was mostly outside the jet, and switched to an
-          airfoil because a flat plate stalls early at this Reynolds number (about 70,000).
+          The gimbal started as the engine module for a self-landing EDF hopper. Two nested rings carry a
+          70&nbsp;mm fan, and two MG996R servos tilt it through bent-wire pushrods at about
+          <strong>2.65:1</strong>. Two <strong>NACA 0012 vanes</strong> sit in the jet for roll, since a
+          two-axis gimbal can't stop the fan spinning the vehicle. I designed it in SolidWorks, ran an
+          11-configuration interference study that caught two collisions before printing, and printed it in PLA.
         </p>
         <div class="moment">
-          CAD caught the problems before the printer did. The pitch pushrod jammed the yaw axis, so its
-          tab hole became an hourglass that lets the rod tilt without adding play. An 11-configuration
-          interference study then found two collisions: the tab corners swing outward at tilt. Thinning
-          both tabs from 5.5 to 4.0&nbsp;mm left about 1.5&nbsp;mm of clearance at 10&deg;.
+          After the tab broke, I stopped trusting numbers I hadn't measured. I wrote a jog tool to step each
+          servo by hand and found where every tab touched. One hit a pivot bolt head. Those points became hard
+          limits in the code. That cost range: one pitch direction gets only about 6&deg; before contact.
         </div>
         <p>
-          The servo cradles are printed into the mount, and the whole module connects through
-          <strong>four lugs</strong>: a reusable test stand now, the airframe later. The gimbal and roll
-          vanes are now <strong>3D printed in PLA and assembled</strong>, and the interference checks held
-          through the full &plusmn;10&deg; range. Before any closed-loop testing, I wrote an
-          <strong>ESP32 bench self-test</strong> that checks the IMU, the servos, and power integrity, so a
-          wiring or sensor fault shows up on the bench instead of mid-test. Nothing has flown yet. The
-          first <strong>closed-loop test</strong> works: an MPU6050 on the stand measures its tilt, and the
-          ESP32 tilts the gimbal the other way at 100&nbsp;Hz (video below). The roll vanes are not in the
-          loop yet.
+          Then the closed loop. An <strong>MPU6050</strong> on the stand measures its tilt, and the
+          <strong>ESP32</strong> tilts the gimbal the other way <strong>100 times a second</strong>. A
+          complementary filter blends the gyro and accelerometer, and the gyro's bias is calibrated at
+          start-up. Early brownouts came from servo current reaching the ESP32, so the servos now have their
+          own supply. The video below shows the stand tilted by hand with control off, then on. The roll
+          vanes aren't in the loop yet.
         </p>
         <p>
-          The bench rig also showed me where the design was weak. The bent-wire pushrods limited travel,
-          and one ring tab snapped when a servo stalled it into the mount. I'm now exploring moving the
-          gimbal onto a <strong>solid-motor model rocket</strong>: a 29&nbsp;mm F-class motor, with the
-          gimbal keeping the rocket pointed straight up through its 3-second burn and a parachute
-          bringing it back. The redesign is done in CAD. It fits inside an <strong>80&nbsp;mm body
-          tube</strong>, uses ball-link linkages in place of wire, has printed hard stops at
-          <strong>&plusmn;8&deg;</strong> on both axes, and turns on steel through-bolts instead of
-          screws threaded into plastic. Clearance checks found no collisions at any &plusmn;8&deg; corner,
-          with 0.3&nbsp;mm as the tightest gap. It isn't printed or load-tested yet, and the motor mount
-          still needs a forward thrust stop.
+          The rig also showed me what the next version needs. I'm now exploring a
+          <strong>solid-motor model rocket</strong>: a 29&nbsp;mm F-class motor with a 3-second burn, the
+          gimbal holding the rocket upright the whole time, and a parachute to bring it back. The redesign
+          fits inside an <strong>80&nbsp;mm body tube</strong>. Ball links replace the bent wire. Printed
+          hard stops sit at <strong>&plusmn;8&deg;</strong>, with the software limit at &plusmn;7&deg;. The
+          pivots turn on steel through-bolts, so thrust never loads threads cut into plastic. Clearance
+          checks found no collisions at any &plusmn;8&deg; corner, and the tightest gap is 0.3&nbsp;mm.
+        </p>
+        <p>
+          Nothing has flown. The rocket gimbal isn't printed or load-tested, and the motor mount still needs a
+          forward thrust stop. Next is a static fire on a load-cell stand. The controller needs the motor's
+          real thrust curve to scale its gains, and that's the only way to get it.
         </p>
         <div class="tag-row">
-          <span class="tag">SolidWorks</span>
-          <span class="tag">Linkage Kinematics</span>
           <span class="tag">Thrust Vector Control</span>
-          <span class="tag">Interference Analysis</span>
-          <span class="tag">NACA 0012</span>
+          <span class="tag">Closed-Loop Control</span>
+          <span class="tag">Sensor Fusion</span>
           <span class="tag">ESP32</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Linkage Design</span>
+          <span class="tag">Interference Analysis</span>
           <span class="tag">3D Printing</span>
         </div>
       </div>
       <aside class="specs">
         <dl>
           <dt>Problem</dt>
-          <dd>Steer the full thrust of a 70 mm EDF and control roll on a self-landing vehicle</dd>
+          <dd>Keep a vehicle pointed where it should go by steering its thrust</dd>
           <dt>Approach</dt>
-          <dd>2-axis ring gimbal (MG996R, ~3:1 pushrods) plus two direct-drive NACA 0012 roll vanes (MG90S)</dd>
-          <dt>Constraint</dt>
-          <dd>&#8377;20k total project budget, workshop PLA printing</dd>
+          <dd>2-axis servo gimbal. Bench rig on a 70 mm EDF module, then a compact redesign for a 29 mm F-class rocket motor</dd>
+          <dt>Control</dt>
+          <dd>ESP32 + MPU6050, complementary filter, 100 Hz loop, limits set from measured contact points</dd>
           <dt>Status</dt>
-          <dd>EDF rig: closed-loop gimbal stabilisation working on the bench. F-class rocket gimbal: designed in CAD, not yet printed</dd>
+          <dd>EDF rig stabilising in closed loop on the bench. Rocket gimbal designed in CAD, not yet printed</dd>
         </dl>
-        <div class="result">2 collisions found across 11 configurations<br>Fixed on screen, before anything was printed</div>
+        <div class="result">Closed loop working on the bench<br>Redesign: no collisions at &plusmn;8&deg;, tightest gap 0.3 mm</div>
       </aside>
     </div>
 
