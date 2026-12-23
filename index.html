@@ -365,7 +365,7 @@
   <section id="tvc">
     <div class="section-head">
       <div class="eyebrow">Project 02 · Thrust Vector Control</div>
-      <h2>TVC Gimbal and Roll Vanes for an EDF Hopper (In Progress)</h2>
+      <h2>TVC Gimbal: From an EDF Hopper Rig to an F-Class Rocket (In Progress)</h2>
     </div>
     <div class="project">
       <div class="story">
@@ -405,7 +405,19 @@
           wiring or sensor fault shows up on the bench instead of mid-test. Nothing has flown yet. The
           first <strong>closed-loop test</strong> works: an MPU6050 on the stand measures its tilt, and the
           ESP32 tilts the gimbal the other way at 100&nbsp;Hz (video below). The roll vanes are not in the
-          loop yet. After that comes a load-cell stand to measure thrust and roll authority.
+          loop yet.
+        </p>
+        <p>
+          The bench rig also showed me where the design was weak. The bent-wire pushrods limited travel,
+          and one ring tab snapped when a servo stalled it into the mount. I'm now exploring moving the
+          gimbal onto a <strong>solid-motor model rocket</strong>: a 29&nbsp;mm F-class motor, with the
+          gimbal keeping the rocket pointed straight up through its 3-second burn and a parachute
+          bringing it back. The redesign is done in CAD. It fits inside an <strong>80&nbsp;mm body
+          tube</strong>, uses ball-link linkages in place of wire, has printed hard stops at
+          <strong>&plusmn;8&deg;</strong> on both axes, and turns on steel through-bolts instead of
+          screws threaded into plastic. Clearance checks found no collisions at any &plusmn;8&deg; corner,
+          with 0.3&nbsp;mm as the tightest gap. It isn't printed or load-tested yet, and the motor mount
+          still needs a forward thrust stop.
         </p>
         <div class="tag-row">
           <span class="tag">SolidWorks</span>
@@ -426,7 +438,7 @@
           <dt>Constraint</dt>
           <dd>&#8377;20k total project budget, workshop PLA printing</dd>
           <dt>Status</dt>
-          <dd>Printed in PLA and assembled; closed-loop gimbal stabilisation working on the bench; roll vanes next</dd>
+          <dd>EDF rig: closed-loop gimbal stabilisation working on the bench. F-class rocket gimbal: designed in CAD, not yet printed</dd>
         </dl>
         <div class="result">2 collisions found across 11 configurations<br>Fixed on screen, before anything was printed</div>
       </aside>
@@ -443,7 +455,25 @@
     </div>
 
     <div class="gallery">
-      <span class="eyebrow">Engine module and test stand, SolidWorks</span>
+      <span class="eyebrow">Redesign for a 29 mm F-class rocket motor, CAD</span>
+      <div class="gallery-grid fit">
+        <figure>
+          <a href="img/rocket-gimbal-tilt.jpg" target="_blank" rel="noopener"><img src="img/rocket-gimbal-tilt.jpg" alt="Compact gimbal holding a 29 mm motor, tilted 8 degrees on both axes" loading="lazy"></a>
+          <figcaption>Tilted 8&deg; on both axes, the limit set by the printed hard stops</figcaption>
+        </figure>
+        <figure>
+          <a href="img/rocket-gimbal-in-tube.jpg" target="_blank" rel="noopener"><img src="img/rocket-gimbal-in-tube.jpg" alt="Gimbal and motor inside a cut-away 80 mm body tube" loading="lazy"></a>
+          <figcaption>Inside a cut-away 80&nbsp;mm body tube</figcaption>
+        </figure>
+        <figure>
+          <a href="img/rocket-gimbal-top.jpg" target="_blank" rel="noopener"><img src="img/rocket-gimbal-top.jpg" alt="Top view showing two servos, ball links, the gimbal ring and the motor clamp" loading="lazy"></a>
+          <figcaption>Top view: two servos and ball links around the ring, motor held by clamp collars</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <span class="eyebrow">First version: EDF engine module and test stand, SolidWorks</span>
       <div class="gallery-grid fit">
         <figure>
           <a href="img/hopper-assembly.jpg" target="_blank" rel="noopener"><img src="img/hopper-assembly.jpg" alt="Full gimbal assembly on a four-leg test stand with servos above and a roll-vane servo below" loading="lazy"></a>
@@ -1018,7 +1048,7 @@
       </div>
       <div>
         <h3>Currently</h3>
-        <p>Building a self-landing EDF hopper: two-axis TVC gimbal and roll vanes designed and interference-checked in SolidWorks, now printed, with the first closed-loop gimbal demo working on the bench.</p>
+        <p>Took the two-axis TVC gimbal from my EDF hopper rig to closed-loop stabilisation on the bench. Now exploring a compact version, already designed in CAD, for an F-class model rocket that holds itself upright under thrust.</p>
       </div>
     </div>
   </section>
