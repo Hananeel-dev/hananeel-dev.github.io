@@ -402,9 +402,10 @@
           vanes are now <strong>3D printed in PLA and assembled</strong>, and the interference checks held
           through the full &plusmn;10&deg; range. Before any closed-loop testing, I wrote an
           <strong>ESP32 bench self-test</strong> that checks the IMU, the servos, and power integrity, so a
-          wiring or sensor fault shows up on the bench instead of mid-test. Nothing has flown yet. Next is
-          closed-loop testing, a live demo of the gimbal and vanes following a hand-held IMU, then a
-          load-cell stand to measure thrust and roll authority.
+          wiring or sensor fault shows up on the bench instead of mid-test. Nothing has flown yet. The
+          first <strong>closed-loop test</strong> works: an MPU6050 on the stand measures its tilt, and the
+          ESP32 tilts the gimbal the other way at 100&nbsp;Hz (video below). The roll vanes are not in the
+          loop yet. After that comes a load-cell stand to measure thrust and roll authority.
         </p>
         <div class="tag-row">
           <span class="tag">SolidWorks</span>
@@ -425,10 +426,20 @@
           <dt>Constraint</dt>
           <dd>&#8377;20k total project budget, workshop PLA printing</dd>
           <dt>Status</dt>
-          <dd>Printed in PLA and assembled; ESP32 bench self-test written; closed-loop testing next</dd>
+          <dd>Printed in PLA and assembled; closed-loop gimbal stabilisation working on the bench; roll vanes next</dd>
         </dl>
         <div class="result">2 collisions found across 11 configurations<br>Fixed on screen, before anything was printed</div>
       </aside>
+    </div>
+
+    <div class="gallery">
+      <span class="eyebrow">Closed-loop bench demo</span>
+      <div class="gallery-grid one">
+        <figure>
+          <video src="video/tvc-gimbal-demo.mp4" poster="img/tvc-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Gimbal test stand tilted by hand, first with control off, then with control on"></video>
+          <figcaption>Control off, the whole gimbal tilts with the stand. Control on, the inner gimbal tilts back against it. The plot shows the stand's measured tilt against the angle the ESP32 commands, mirror images of each other. The flat part is the software limit</figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="gallery">
@@ -1007,7 +1018,7 @@
       </div>
       <div>
         <h3>Currently</h3>
-        <p>Building a self-landing EDF hopper: two-axis TVC gimbal and roll vanes designed and interference-checked in SolidWorks, printing and an IMU-driven demo next.</p>
+        <p>Building a self-landing EDF hopper: two-axis TVC gimbal and roll vanes designed and interference-checked in SolidWorks, now printed, with the first closed-loop gimbal demo working on the bench.</p>
       </div>
     </div>
   </section>
